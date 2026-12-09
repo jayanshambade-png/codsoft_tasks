@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+task3_captioning/model/
+task5_face_recognition/models/*.onnx
+task5_face_recognition/attendance_log.csv
+task5_face_recognition/known_faces/*/
+!task5_face_recognition/known_faces/Demo_Astronaut/
+!task5_face_recognition/known_faces/Demo_Astronaut/*.png
+*.part
+assets/browser-checks/
