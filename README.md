@@ -6,11 +6,18 @@ Five standalone Python applications covering conversational rules, game search, 
 
 | Task | Project | Scheduled release (IST) | Status |
 |---|---|---|---|
-| 1 | PageTurner Books | 2026-12-10 · 11:00 | Scheduled |
+| 1 | [PageTurner Books](task1_chatbot/) | 2026-12-10 · 11:00 | Published |
 | 2 | Minimax Tic-Tac-Toe | 2026-12-11 · 11:00 | Scheduled |
 | 3 | VisionCaption Studio | 2026-12-12 · 11:00 | Scheduled |
 | 4 | CineMatch | 2026-12-13 · 11:00 | Scheduled |
 | 5 | VisionID | 2026-12-14 · 11:00 | Scheduled |
+
+## Project Demos
+
+### PageTurner Books
+
+![PageTurner Books demo](task1_chatbot/assets/demo.gif)
+
 
 ## Setup and Usage
 
