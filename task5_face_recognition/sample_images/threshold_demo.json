@@ -1,0 +1,8 @@
+{
+  "source": "Demo_Astronaut/reference.png",
+  "transformation": "Downsample to 72x72, then bilinear upsample to 512x512",
+  "cosine_similarity": 0.3913932579971515,
+  "lower_threshold": 0.36,
+  "upper_threshold": 0.55,
+  "note": "Deliberately selected degraded copy of the enrollment photo; illustrates a decision boundary, not recognition accuracy on unseen photos."
+}

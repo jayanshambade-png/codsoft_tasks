@@ -10,7 +10,7 @@ Five standalone Python applications covering conversational rules, game search, 
 | 2 | [Minimax Tic-Tac-Toe](task2_tictactoe/) | 2026-12-11 · 11:00 | Published |
 | 3 | [VisionCaption Studio](task3_captioning/) | 2026-12-12 · 11:00 | Published |
 | 4 | [CineMatch](task4_recommender/) | 2026-12-13 · 11:00 | Published |
-| 5 | VisionID | 2026-12-14 · 11:00 | Scheduled |
+| 5 | [VisionID](task5_face_recognition/) | 2026-12-14 · 11:00 | Published |
 
 ## Project Demos
 
@@ -29,6 +29,10 @@ Five standalone Python applications covering conversational rules, game search, 
 ### CineMatch
 
 ![CineMatch demo](task4_recommender/assets/demo.gif)
+
+### VisionID
+
+![VisionID demo](task5_face_recognition/assets/demo.gif)
 
 
 ## Setup and Usage
