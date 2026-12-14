@@ -10,19 +10,41 @@ st.set_page_config(page_title="Minimax Tic-Tac-Toe", page_icon="⭕", layout="ce
 st.html('<style>[data-testid="stCaptionContainer"] { opacity: 1; }</style>')
 st.title("Minimax Tic-Tac-Toe")
 st.write("Play your next move. Explore the possibilities with Coach Hints.")
-selectors = ", ".join(f".st-key-cell_{index} button" for index in range(9))
-st.html(f"""<style>
-.st-key-board [data-testid="stHorizontalBlock"] {{
+st.html('''<style>
+.st-key-board [data-testid="stHorizontalBlock"] {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
-}}
-.st-key-board [data-testid="stColumn"] {{ min-inline-size: 0; inline-size: 100%; }}
-{selectors} {{ height: 95px; font-size: 2rem; font-weight: 700; border-radius: 12px; }}
-.st-key-board button p {{ font-size: 0.95rem; line-height: 1.2; }}
-.st-key-board button strong {{ font-size: 2rem; }}
-.st-key-board button:disabled {{ opacity: 1; color: #2456A0; }}
-</style>""")
+    gap: 5px;
+}
+.st-key-board > [data-testid="stLayoutWrapper"] + [data-testid="stLayoutWrapper"] {
+    border-top: 5px solid #b6b9bd;
+}
+.st-key-board [data-testid="stColumn"] { min-inline-size: 0; inline-size: 100%; }
+.st-key-board [data-testid="stColumn"] + [data-testid="stColumn"] {
+    box-shadow: -5px 0 #b6b9bd;
+}
+.st-key-board button {
+    position: relative;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #222;
+    box-shadow: none;
+}
+.st-key-board button:enabled:hover { background: #edf0f4; color: #222; }
+.st-key-board button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.st-key-board button:disabled { opacity: 1; background: transparent; color: #222; }
+.st-key-board button p { font-size: 0.95rem; line-height: 1.2; }
+.st-key-board button strong { font-size: clamp(2.5rem, 9vw, 4rem); color: #222; }
+.st-key-board button em {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+</style>''')
 
 first_control, coach_control, reset_control = st.columns([2, 1, 1], vertical_alignment="bottom")
 first = first_control.segmented_control("First Move", ["Human (X)", "AI (O)"], default="Human (X)")
@@ -54,15 +76,15 @@ finished = winner is not None or is_draw(board)
 status = f"{winner} wins" if winner else "Draw" if is_draw(board) else "Your turn · X"
 st.subheader(status)
 hints = analyze_human_options(board) if coach and not finished else {}
-with st.container(key="board"):
+with st.container(key="board", width=360, gap=None):
     for row in range(3):
-        columns = st.columns(3, gap="small")
+        columns = st.columns(3, gap=None)
         for col, column in enumerate(columns):
             index = row * 3 + col
             mark = board[index]
-            label = f"**{mark}**" if mark != " " else f"**{index + 1}**"
+            label = f"**{mark}**" if mark != " " else f"*Row {row + 1}, column {col + 1}*"
             if index in hints:
-                label += f"  \n{hints[index]}"
+                label += f" {hints[index]}"
             column.button(label, key=f"cell_{index}", width="stretch",
                           disabled=finished or mark != " ", on_click=human_move, args=(index,),
                           help=f"Row {row + 1}, column {col + 1}")
